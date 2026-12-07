@@ -2,9 +2,10 @@ version: '3.9'
 
 services:
   readmeabook:
-    build:
-      context: .
-      dockerfile: dockerfile.unified
+    # Track upstream main: the manual torrent download feature was merged
+    # upstream as PR #596 (2026-11-10), so building from this fork is no longer
+    # needed. Data lives in the bind mounts below, independent of the image.
+    image: ghcr.io/kikootwo/readmeabook:latest
     container_name: readmeabook-local
     restart: unless-stopped
     ports:
